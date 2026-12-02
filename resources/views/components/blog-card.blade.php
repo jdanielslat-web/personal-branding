@@ -1,28 +1,32 @@
 <div class="blog-card">
 
-    <img
-        src="{{ $post['image'] }}"
-        alt="{{ $post['title'] }}"
-        class="blog-image"
-    >
+    @if($post->thumbnail)
+        <img
+            src="{{ filter_var($post->thumbnail, FILTER_VALIDATE_URL)
+                ? $post->thumbnail
+                : asset('storage/' . $post->thumbnail) }}"
+            alt="{{ $post->title }}"
+            class="blog-image"
+        >
+    @endif
 
     <div class="blog-content">
 
         <span class="blog-category">
-            {{ $post['category'] }}
+            {{ $post->category?->name ?? 'Uncategorized' }}
         </span>
 
-        <h3>{{ $post['title'] }}</h3>
+        <h3>{{ $post->title }}</h3>
 
         <span class="blog-date">
-            {{ \Carbon\Carbon::parse($post['date'])->format('d F Y') }}
+            {{ $post->created_at->format('d F Y') }}
         </span>
 
-        <p>{{ $post['excerpt'] }}</p>
+        <p>{{ $post->excerpt }}</p>
 
-        <a href="{{ route('blog.show', $post['slug']) }}"
+        <a href="{{ route('blog.show', $post->slug) }}"
            class="read-more">
-            Read More →
+            Read More
         </a>
 
     </div>
